@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro Inicial — iPhone</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f0f5; color: #1a1a2e; }
+.header { background: #1a1a2e; padding: 18px 16px 0; }
+.brand { font-size: 22px; font-weight: 900; color: #c9a84c; letter-spacing: 1px; }
+.brand-sub { font-size: 10px; color: #888; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+.title-bar { background: #c9a84c; margin: 14px -16px 0; padding: 9px 16px; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #1a1a2e; text-transform: uppercase; }
+.prog-wrap { background: #1a1a2e; padding: 10px 16px 14px; position: sticky; top: 0; z-index: 99; border-bottom: 1px solid rgba(201,168,76,0.3); }
+.prog-info { display: flex; justify-content: space-between; font-size: 12px; color: #aaa; margin-bottom: 6px; }
+.prog-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; }
+.prog-fill { height: 100%; background: #c9a84c; border-radius: 99px; transition: width 0.3s; }
+.content { padding: 0 14px 90px; }
+.sec { display: none; }
+.sec.ativo { display: block; }
+.sec-header { background: #1a1a2e; margin: 0 -14px 16px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+.sec-num { font-size: 26px; font-weight: 900; color: #c9a84c; line-height: 1; flex-shrink: 0; }
+.sec-title { font-size: 13px; font-weight: 700; color: #fff; }
+.sec-desc { font-size: 11px; color: #888; margin-top: 2px; }
+.campo { margin-bottom: 14px; }
+.campo label { display: block; font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 5px; }
+.req { color: #c9a84c; }
+.campo input, .campo select, .campo textarea { width: 100%; padding: 13px 14px; border: 1.5px solid #ddd; border-radius: 10px; font-size: 16px; font-family: inherit; color: #1a1a2e; background: #fff; -webkit-appearance: none; appearance: none; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: #c9a84c; box-shadow: 0 0 0 3px rgba(201,168,76,0.15); }
+.campo textarea { min-height: 80px; resize: vertical; }
+.campo select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
+.row2 { display: flex; gap: 10px; }
+.row2 .campo { flex: 1; }
+.yn-group { display: flex; gap: 8px; }
+.yn-btn { flex: 1; padding: 13px 8px; border: 1.5px solid #ddd; border-radius: 10px; background: #fff; font-size: 14px; font-weight: 700; color: #888; cursor: pointer; text-align: center; transition: all 0.15s; -webkit-tap-highlight-color: transparent; user-select: none; }
+.yn-btn.sim { border-color: #27ae60; background: rgba(39,174,96,0.08); color: #27ae60; }
+.yn-btn.nao { border-color: #e74c3c; background: rgba(231,76,60,0.08); color: #e74c3c; }
+.bloco { font-size: 11px; font-weight: 800; color: #1a1a2e; letter-spacing: 1.5px; text-transform: uppercase; padding: 7px 12px; background: #e8e8ed; border-radius: 8px; margin: 16px 0 10px; border-left: 3px solid #c9a84c; }
+.perg { background: #fff; border: 1.5px solid #e8e8ed; border-radius: 12px; padding: 13px; margin-bottom: 10px; }
+.perg.alerta { border-left: 3px solid #c9a84c; background: #fffdf0; }
+.perg-num { font-size: 10px; font-weight: 800; color: #c9a84c; letter-spacing: 1px; margin-bottom: 5px; }
+.perg-text { font-size: 13px; color: #1a1a2e; line-height: 1.45; margin-bottom: 10px; font-weight: 500; }
+.aviso { background: #fffdf0; border: 1.5px solid #e8c97a; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.aviso-title { font-size: 12px; font-weight: 800; color: #b8860b; margin-bottom: 10px; }
+.aviso-item { display: flex; gap: 8px; font-size: 12.5px; color: #333; padding: 6px 0; border-bottom: 1px solid rgba(201,168,76,0.2); line-height: 1.4; }
+.aviso-item:last-child { border-bottom: none; }
+.aviso-item b { color: #c9a84c; flex-shrink: 0; }
+.check-wrap { display: flex; align-items: flex-start; gap: 12px; background: #1a1a2e; border-radius: 12px; padding: 14px; margin-top: 12px; cursor: pointer; }
+.check-wrap input[type=checkbox] { width: 20px; height: 20px; accent-color: #c9a84c; flex-shrink: 0; margin-top: 1px; cursor: pointer; }
+.check-wrap span { font-size: 13px; color: #fff; line-height: 1.4; font-weight: 500; }
+.nav { position: fixed; bottom: 0; left: 0; right: 0; padding: 10px 14px 14px; background: #1a1a2e; border-top: 1px solid rgba(201,168,76,0.25); display: flex; gap: 10px; z-index: 100; }
+.btn { flex: 1; padding: 15px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; letter-spacing: 0.3px; -webkit-tap-highlight-color: transparent; }
+.btn-v { background: rgba(255,255,255,0.1); color: #fff; flex: 0 0 80px; }
+.btn-p { background: #c9a84c; color: #1a1a2e; }
+.wpp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: #fff; border: none; border-radius: 14px; padding: 16px 24px; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer; width: 100%; text-decoration: none; -webkit-tap-highlight-color: transparent; margin-top: 10px; }
+.tela-final { display: none; text-align: center; padding: 50px 20px; background: #f0f0f5; min-height: 100vh; }
+.ok-icon { width: 80px; height: 80px; background: rgba(39,174,96,0.12); border: 2px solid #27ae60; border-radius: 50%; font-size: 36px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+.ok-title { font-size: 26px; font-weight: 900; color: #1a1a2e; margin-bottom: 8px; }
+.ok-sub { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 20px; }
+.hint { font-size: 11px; color: #888; margin-top: 8px; }
+.ok-aviso { background:#fff8e1; border:1.5px solid #e8c97a; border-radius:12px; padding:14px; margin-top:16px; font-size:13px; color:#555; line-height:1.5; }
+</style>
+</head>
+<body>
+
+<div id="form-wrap">
+  <div class="header">
+    <div class="brand">CADASTRO INICIAL</div>
+    <div class="brand-sub">Crédito Responsável</div>
+    <div class="title-bar">📱 Compra Parcelada de iPhone</div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-info"><span id="lbl-sec">Identificação</span><span id="lbl-num">1 / 9</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog" style="width:11%"></div></div>
+  </div>
+
+  <div class="content">
+
+    <!-- S1: IDENTIFICAÇÃO -->
+    <div class="sec ativo" id="s1">
+      <div class="sec-header"><div class="sec-num">01</div><div><div class="sec-title">IDENTIFICAÇÃO PESSOAL</div><div class="sec-desc">Dados do solicitante</div></div></div>
+      <div class="campo"><label>Nome Completo <span class="req">*</span></label><input id="nome" type="text" placeholder="Nome completo" autocomplete="name"></div>
+      <div class="row2">
+        <div class="campo"><label>CPF <span class="req">*</span></label><input id="cpf" type="text" placeholder="000.000.000-00" inputmode="numeric" maxlength="14"></div>
+        <div class="campo"><label>RG <span class="req">*</span></label><input id="rg" type="text" placeholder="RG"></div>
+      </div>
+      <div class="campo"><label>Data de Nascimento <span class="req">*</span></label><input id="nasc" type="date"></div>
+      <div class="campo"><label>WhatsApp <span class="req">*</span></label><input id="tel" type="tel" placeholder="(00) 00000-0000" inputmode="tel"></div>
+      <div class="campo"><label>E-mail</label><input id="email" type="email" placeholder="email@email.com"></div>
+    </div>
+
+    <!-- S2: ENDEREÇO -->
+    <div class="sec" id="s2">
+      <div class="sec-header"><div class="sec-num">02</div><div><div class="sec-title">ENDEREÇO RESIDENCIAL</div><div class="sec-desc">Onde você mora</div></div></div>
+      <div class="campo"><label>Rua / Avenida <span class="req">*</span></label><input id="rua" type="text" placeholder="Nome da rua"></div>
+      <div class="row2">
+        <div class="campo" style="flex:0 0 90px"><label>Número <span class="req">*</span></label><input id="num_end" type="text" inputmode="numeric" placeholder="Nº"></div>
+        <div class="campo"><label>CEP <span class="req">*</span></label><input id="cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
+      </div>
+      <div class="campo"><label>Bairro <span class="req">*</span></label><input id="bairro" type="text" placeholder="Bairro"></div>
+      <div class="campo"><label>Cidade <span class="req">*</span></label><input id="cidade" type="text" placeholder="Cidade"></div>
+      <div class="campo"><label>Complemento</label><input id="comp" type="text" placeholder="Apto, casa, bloco..."></div>
+      <div class="row2">
+        <div class="campo"><label>Tempo de residência <span class="req">*</span></label><input id="t_res" type="text" placeholder="Ex: 2 anos"></div>
+        <div class="campo"><label>Imóvel <span class="req">*</span></label>
+          <select id="imovel"><option value="">Selecione</option><option>Próprio</option><option>Alugado</option><option>Cedido/Familiar</option></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3: CONTATOS -->
+    <div class="sec" id="s3">
+      <div class="sec-header"><div class="sec-num">03</div><div><div class="sec-title">CONTATOS DE RECADO</div><div class="sec-desc">2 contatos obrigatórios</div></div></div>
+      <div class="bloco">CONTATO 1</div>
+      <div class="campo"><label>Nome <span class="req">*</span></label><input id="c1n" type="text" placeholder="Nome completo"></div>
+      <div class="row2">
+        <div class="campo"><label>Parentesco <span class="req">*</span></label>
+          <select id="c1p"><option value="">Selecione</option><option>Mãe</option><option>Pai</option><option>Irmão(ã)</option><option>Cônjuge</option><option>Filho(a)</option><option>Tio(a)</option><option>Avô/Avó</option><option>Amigo</option><option>Outro</option></select>
+        </div>
+        <div class="campo"><label>Telefone <span class="req">*</span></label><input id="c1t" type="tel" placeholder="(00) 00000-0000" inputmode="tel"></div>
+      </div>
+      <div class="bloco">CONTATO 2</div>
+      <div class="campo"><label>Nome <span class="req">*</span></label><input id="c2n" type="text" placeholder="Nome completo"></div>
+      <div class="row2">
+        <div class="campo"><label>Parentesco <span class="req">*</span></label>
+          <select id="c2p"><option value="">Selecione</option><option>Mãe</option><option>Pai</option><option>Irmão(ã)</option><option>Cônjuge</option><option>Filho(a)</option><option>Tio(a)</option><option>Avô/Avó</option><option>Amigo</option><option>Outro</option></select>
+        </div>
+        <div class="campo"><label>Telefone <span class="req">*</span></label><input id="c2t" type="tel" placeholder="(00) 00000-0000" inputmode="tel"></div>
+      </div>
+    </div>
+
+    <!-- S4: VÍNCULO -->
+    <div class="sec" id="s4">
+      <div class="sec-header"><div class="sec-num">04</div><div><div class="sec-title">VÍNCULO EMPREGATÍCIO</div><div class="sec-desc">Sua situação profissional</div></div></div>
+      <div class="campo"><label>Está trabalhando? <span class="req">*</span></label>
+        <div class="yn-group"><div class="yn-btn" id="trab_s" onclick="yn('trab','SIM',this)">✓ SIM</div><div class="yn-btn" id="trab_n" onclick="yn('trab','NÃO',this)">✗ NÃO</div></div>
+        <input type="hidden" id="trab" value="">
+      </div>
+      <div class="campo"><label>Carteira Assinada (CLT)?</label>
+        <div class="yn-group"><div class="yn-btn" id="clt_s" onclick="yn('clt','SIM',this)">✓ SIM</div><div class="yn-btn" id="clt_n" onclick="yn('clt','NÃO',this)">✗ NÃO</div></div>
+        <input type="hidden" id="clt" value="">
+      </div>
+      <div class="campo"><label>Tempo no emprego atual <span class="req">*</span></label><input id="t_emp" type="text" placeholder="Ex: 2 anos, 8 meses"></div>
+      <div class="row2">
+        <div class="campo"><label>Renda Mensal (R$) <span class="req">*</span></label><input id="renda" type="text" inputmode="numeric" placeholder="R$ 0,00"></div>
+        <div class="campo"><label>Renda Extra (R$)</label><input id="renda_ex" type="text" inputmode="numeric" placeholder="R$ 0,00"></div>
+      </div>
+      <div class="campo"><label>Como comprova a renda?</label>
+        <select id="comprov"><option value="">Selecione</option><option>Holerite</option><option>Extrato Pix</option><option>Declaração IR</option><option>Extrato MEI</option><option>Sem comprovante</option></select>
+      </div>
+      <div class="campo"><label>Endereço do trabalho</label><input id="end_trab" type="text" placeholder="Rua, número, cidade"></div>
+    </div>
+
+    <!-- S5: iPHONE -->
+    <div class="sec" id="s5">
+      <div class="sec-header"><div class="sec-num">05</div><div><div class="sec-title">DADOS DO iPHONE</div><div class="sec-desc">Produto solicitado</div></div></div>
+      <div class="campo"><label>Modelo <span class="req">*</span></label>
+        <select id="modelo"><option value="">Selecione</option><option>iPhone 11</option><option>iPhone 12</option><option>iPhone 12 Pro</option><option>iPhone 13</option><option>iPhone 13 Pro</option><option>iPhone 14</option><option>iPhone 14 Pro</option><option>iPhone 14 Pro Max</option><option>iPhone 15</option><option>iPhone 15 Pro</option><option>iPhone 15 Pro Max</option><option>iPhone 16</option><option>iPhone 16 Pro</option><option>iPhone 16 Pro Max</option><option>Outro</option></select>
+      </div>
+      <div class="row2">
+        <div class="campo"><label>Capacidade</label>
+          <select id="cap"><option value="">Selecione</option><option>64GB</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option></select>
+        </div>
+        <div class="campo"><label>Condição <span class="req">*</span></label>
+          <div class="yn-group"><div class="yn-btn" id="cond_s" onclick="yn('cond','Novo',this)">NOVO</div><div class="yn-btn" id="cond_n" onclick="yn('cond','Seminovo',this)">SEMI</div></div>
+          <input type="hidden" id="cond" value="">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="campo"><label>Valor Total (R$) <span class="req">*</span></label><input id="vt" type="text" inputmode="numeric" placeholder="R$ 0,00"></div>
+        <div class="campo"><label>Entrada (R$)</label><input id="entrada" type="text" inputmode="numeric" placeholder="R$ 0,00"></div>
+      </div>
+      <div class="row2">
+        <div class="campo"><label>Parcela/mês (R$) <span class="req">*</span></label><input id="parcela" type="text" inputmode="numeric" placeholder="R$ 0,00"></div>
+        <div class="campo"><label>Juros (%/mês)</label><input id="juros" type="text" inputmode="numeric" placeholder="Ex: 10%"></div>
+      </div>
+      <div class="row2">
+        <div class="campo"><label>Nº Parcelas</label><input id="nparcelas" type="text" inputmode="numeric" placeholder="Ex: 12"></div>
+        <div class="campo"><label>Dia Vencimento</label><input id="venc" type="text" inputmode="numeric" placeholder="Ex: 5" maxlength="2"></div>
+      </div>
+    </div>
+
+    <!-- S6: CAPACIDADE -->
+    <div class="sec" id="s6">
+      <div class="sec-header"><div class="sec-num">06</div><div><div class="sec-title">CAPACIDADE DE PAGAMENTO</div><div class="sec-desc">Seus compromissos financeiros</div></div></div>
+      <div class="campo"><label>Gastos fixos mensais (R$) <span class="req">*</span></label><input id="gastos" type="text" inputmode="numeric" placeholder="Aluguel, luz, água, internet, alimentação..."></div>
+      <div class="campo"><label>Outras parcelas em aberto (R$)</label><input id="out_parc" type="text" inputmode="numeric" placeholder="R$ 0,00 se não tiver"></div>
+      <div class="campo"><label>Valor máximo de parcela sem apertar (R$) <span class="req">*</span></label><input id="parc_max" type="text" inputmode="numeric" placeholder="R$ 0,00"></div>
+      <div class="campo"><label>Liste outras dívidas ativas (se tiver)</label><textarea id="dividas" placeholder="Ex: cartão R$150/mês, empréstimo R$200/mês..."></textarea></div>
+    </div>
+
+    <!-- S7: COMPORTAMENTAL -->
+    <div class="sec" id="s7">
+      <div class="sec-header"><div class="sec-num">07</div><div><div class="sec-title">ANÁLISE COMPORTAMENTAL</div><div class="sec-desc">Responda com sinceridade</div></div></div>
+      <div class="bloco">A — RESPONSABILIDADE FINANCEIRA</div>
+      <div class="perg"><div class="perg-num">01</div><div class="perg-text">Você costuma pagar suas contas em dia, mesmo quando o mês está apertado?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p1','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p1','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p1"></div>
+      <div class="perg"><div class="perg-num">02</div><div class="perg-text">Você tem o hábito de guardar algum valor, mesmo que pequeno, todo mês?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p2','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p2','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p2"></div>
+      <div class="perg"><div class="perg-num">03</div><div class="perg-text">Antes de assumir uma dívida, você verifica se a parcela cabe no seu orçamento?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p3','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p3','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p3"></div>
+      <div class="perg"><div class="perg-num">04</div><div class="perg-text">Você sabe exatamente quanto entra e quanto sai do seu dinheiro todo mês?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p4','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p4','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p4"></div>
+      <div class="bloco">B — COMPORTAMENTO COM DÍVIDAS</div>
+      <div class="perg alerta"><div class="perg-num">05 ⚠</div><div class="perg-text">Você já deixou de pagar alguma dívida por esquecimento ou desorganização?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p5','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p5','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p5"></div>
+      <div class="perg"><div class="perg-num">06</div><div class="perg-text">Quando está com dificuldade financeira, você busca negociar antes de atrasar?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p6','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p6','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p6"></div>
+      <div class="perg alerta"><div class="perg-num">07 ⚠</div><div class="perg-text">Você já fez empréstimo para pagar outra dívida?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p7','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p7','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p7"></div>
+      <div class="perg alerta"><div class="perg-num">08 ⚠</div><div class="perg-text">Atualmente possui alguma parcela em atraso ou nome negativado?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p8','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p8','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p8"></div>
+      <div class="perg alerta"><div class="perg-num">09 ⚠</div><div class="perg-text">Possui outros empréstimos ou carnês sendo pagos atualmente?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p9','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p9','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p9"></div>
+      <div class="perg alerta"><div class="perg-num">10 ⚠</div><div class="perg-text">Já comprou algum aparelho parcelado e deixou de pagar?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p10','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p10','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p10"></div>
+      <div class="bloco">C — COMPROMETIMENTO</div>
+      <div class="perg"><div class="perg-num">11</div><div class="perg-text">Você tem clareza sobre o motivo pelo qual está solicitando este crédito?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p11','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p11','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p11"></div>
+      <div class="perg"><div class="perg-num">12</div><div class="perg-text">Você tem apoio de alguém da família para honrar este compromisso?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p12','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p12','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p12"></div>
+      <div class="perg"><div class="perg-num">13</div><div class="perg-text">Se sua renda diminuir, você teria como continuar pagando as parcelas?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p13','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p13','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p13"></div>
+      <div class="perg"><div class="perg-num">14</div><div class="perg-text">Você se considera uma pessoa organizada em relação ao seu dinheiro?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p14','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p14','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p14"></div>
+      <div class="perg"><div class="perg-num">15</div><div class="perg-text">Você se considera uma pessoa de palavra?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p15','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p15','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p15"></div>
+      <div class="perg"><div class="perg-num">16</div><div class="perg-text">Você cumpre seus compromissos de acordo com o que prometeu?</div><div class="yn-group"><div class="yn-btn" onclick="yn('p16','SIM',this)">✓ SIM</div><div class="yn-btn" onclick="yn('p16','NÃO',this)">✗ NÃO</div></div><input type="hidden" id="p16"></div>
+    </div>
+
+    <!-- S8: CONDIÇÕES -->
+    <div class="sec" id="s8">
+      <div class="sec-header"><div class="sec-num">08</div><div><div class="sec-title">CONDIÇÕES FINANCEIRAS</div><div class="sec-desc">Leia com atenção antes de confirmar</div></div></div>
+      <div class="aviso">
+        <div class="aviso-title">⚠️ REGRAS IMPORTANTES</div>
+        <div class="aviso-item"><b>1.</b> Os juros mensais são cobrados sobre o saldo devedor total do aparelho.</div>
+        <div class="aviso-item"><b>2.</b> Pagar apenas os juros NÃO reduz o valor principal da dívida.</div>
+        <div class="aviso-item"><b>3.</b> Para quitar, você pagará o saldo integral + juros do mês da quitação.</div>
+        <div class="aviso-item"><b>4.</b> Atraso gera multa e juros adicionais conforme contrato.</div>
+        <div class="aviso-item"><b>5.</b> O aparelho fica vinculado ao contrato até quitação total. Venda sem autorização é proibida.</div>
+      </div>
+      <div class="campo"><label>Quando pretende quitar o aparelho? <span class="req">*</span></label><input id="quitar" type="text" placeholder="Ex: nas férias, em 6 meses, no 13º..."></div>
+      <div class="campo"><label>De onde virá o dinheiro para quitar? <span class="req">*</span></label><input id="fonte" type="text" placeholder="Ex: férias, 13º salário, economia mensal..."></div>
+      <div class="campo"><label>Observações adicionais</label><textarea id="obs" placeholder="Alguma informação extra que queira nos passar?"></textarea></div>
+      <label class="check-wrap">
+        <input type="checkbox" id="ciente">
+        <span>Li e entendi todas as condições acima. Estou ciente das regras desta operação.</span>
+      </label>
+    </div>
+
+    <!-- S9: ENVIAR -->
+    <div class="sec" id="s9">
+      <div class="sec-header"><div class="sec-num">09</div><div><div class="sec-title">ENVIAR CADASTRO</div><div class="sec-desc">Último passo</div></div></div>
+      <div class="aviso" style="background:#f0fff4;border-color:#27ae60">
+        <div class="aviso-title" style="color:#27ae60">✅ TUDO PRONTO!</div>
+        <div class="aviso-item" style="border:none;padding:0">Clique no botão abaixo para enviar seu cadastro direto pelo WhatsApp. Suas respostas serão enviadas automaticamente.</div>
+      </div>
+      <button class="wpp-btn" onclick="enviarWpp()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        ENVIAR CADASTRO PELO WHATSAPP
+      </button>
+      <p class="hint">O WhatsApp abrirá com todas as informações já preenchidas.</p>
+    </div>
+
+  </div><!-- /content -->
+
+  <div class="nav" id="nav-bar">
+    <button class="btn btn-v" id="btn-v" onclick="voltar()" style="display:none">← Voltar</button>
+    <button class="btn btn-p" id="btn-p" onclick="avancar()">Continuar →</button>
+  </div>
+</div>
+
+<!-- TELA FINAL -->
+<div class="tela-final" id="tela-final">
+  <div class="ok-icon">✓</div>
+  <div class="ok-title">Cadastro Enviado!</div>
+  <div class="ok-sub">Suas informações foram encaminhadas pelo WhatsApp com sucesso.</div>
+  <div class="ok-aviso">📎 Agora envie pelo WhatsApp os seus documentos:<br><br>• Selfie com RG<br>• Foto do CPF<br>• Comprovante de endereço<br>• Holerite ou extrato Pix</div>
+  <button class="wpp-btn" onclick="window.open(wppUrl,'_blank')" style="margin-top:20px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Abrir WhatsApp Novamente
+  </button>
+</div>
+
+<script>
+var pag = 1;
+var TOTAL = 9;
+var WPP = '5583991517531';
+var wppUrl = '';
+
+var labels = ['Identificação','Endereço','Contatos de Recado','Vínculo Empregatício','Dados do iPhone','Capacidade de Pagamento','Análise Comportamental','Condições Financeiras','Enviar Cadastro'];
+
+function g(id){
+  var el = document.getElementById(id);
+  if(!el) return '';
+  return el.value ? el.value.trim() : '';
+}
+
+function yn(id, val, btn){
+  var group = btn.parentElement;
+  var btns = group.querySelectorAll('.yn-btn');
+  for(var i=0;i<btns.length;i++) btns[i].className = 'yn-btn';
+  if(val==='SIM' || val==='Novo') btns[0].className = 'yn-btn sim';
+  else btns[1].className = 'yn-btn nao';
+  document.getElementById(id).value = val;
+}
+
+function atualizar(){
+  for(var i=1;i<=TOTAL;i++){
+    var s = document.getElementById('s'+i);
+    if(s) s.className = i===pag ? 'sec ativo' : 'sec';
+  }
+  document.getElementById('lbl-sec').textContent = labels[pag-1];
+  document.getElementById('lbl-num').textContent = pag + ' / ' + TOTAL;
+  document.getElementById('prog').style.width = Math.round((pag/TOTAL)*100) + '%';
+  document.getElementById('btn-v').style.display = pag > 1 ? 'block' : 'none';
+  document.getElementById('nav-bar').style.display = pag === TOTAL ? 'none' : 'flex';
+  window.scrollTo(0,0);
+}
+
+function avancar(){ if(pag < TOTAL){ pag++; atualizar(); } }
+function voltar(){ if(pag > 1){ pag--; atualizar(); } }
+
+function montar(){
+  var pqs = ['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12','p13','p14','p15','p16'];
+  var pqt = ['Paga contas em dia?','Guarda valor todo mês?','Verifica parcela no orçamento?','Sabe quanto entra e sai?','Deixou de pagar por desorganização?','Negocia antes de atrasar?','Empréstimo pra pagar dívida?','Nome negativado/atraso?','Outros empréstimos/carnês?','Comprou aparelho e não pagou?','Clareza sobre o crédito?','Apoio familiar?','Se renda cair, consegue pagar?','Considera-se organizado(a)?','Pessoa de palavra?','Cumpre o que promete?'];
+  var comp = '';
+  for(var i=0;i<pqs.length;i++) comp += (i+1)+'. '+pqt[i]+' '+(g(pqs[i])||'—')+'\n';
+
+  return '📱 *CADASTRO INICIAL — iPHONE*\n━━━━━━━━━━━━━━━━━━━\n\n'
+    +'👤 *IDENTIFICAÇÃO*\nNome: '+g('nome')+'\nCPF: '+g('cpf')+'\nRG: '+g('rg')+'\nNasc.: '+g('nasc')+'\nTel: '+g('tel')+'\nEmail: '+g('email')+'\n\n'
+    +'📍 *ENDEREÇO*\n'+g('rua')+', '+g('num_end')+' '+g('comp')+'\n'+g('bairro')+' — '+g('cidade')+' — CEP '+g('cep')+'\nTempo: '+g('t_res')+' | Imóvel: '+g('imovel')+'\n\n'
+    +'👥 *CONTATOS*\n1. '+g('c1n')+' ('+g('c1p')+') — '+g('c1t')+'\n2. '+g('c2n')+' ('+g('c2p')+') — '+g('c2t')+'\n\n'
+    +'💼 *RENDA*\nTrabalhando: '+g('trab')+' | CLT: '+g('clt')+'\nTempo: '+g('t_emp')+'\nRenda: R$ '+g('renda')+' | Extra: R$ '+g('renda_ex')+'\nComprovação: '+g('comprov')+'\nTrabalho: '+g('end_trab')+'\n\n'
+    +'📱 *iPHONE*\nModelo: '+g('modelo')+' '+g('cap')+' — '+g('cond')+'\nValor total: R$ '+g('vt')+' | Entrada: R$ '+g('entrada')+'\nParcela: R$ '+g('parcela')+'/mês | Juros: '+g('juros')+'%\nParcelas: '+g('nparcelas')+'x | Vence: dia '+g('venc')+'\n\n'
+    +'💰 *FINANCEIRO*\nGastos fixos: R$ '+g('gastos')+'\nOutras parcelas: R$ '+g('out_parc')+'\nMáx. parcela: R$ '+g('parc_max')+'\nDívidas: '+(g('dividas')||'Nenhuma')+'\n\n'
+    +'📊 *COMPORTAMENTAL*\n'+comp+'\n'
+    +'✅ *QUITAÇÃO*\nQuando: '+g('quitar')+'\nFonte: '+g('fonte')+'\nCiente: '+(document.getElementById('ciente').checked?'SIM':'NÃO')+'\n\n'
+    +'📝 *OBS*: '+(g('obs')||'Nenhuma')+'\n━━━━━━━━━━━━━━━━━━━';
+}
+
+function enviarWpp(){
+  var msg = montar();
+  wppUrl = 'https://wa.me/'+WPP+'?text='+encodeURIComponent(msg);
+  window.open(wppUrl, '_blank');
+  setTimeout(function(){
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('tela-final').style.display = 'block';
+    window.scrollTo(0,0);
+  }, 500);
+}
+
+// Máscara CPF
+document.getElementById('cpf').addEventListener('input', function(){
+  var v = this.value.replace(/\D/g,'');
+  if(v.length>11) v=v.slice(0,11);
+  v = v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  this.value = v;
+});
+
+// Máscara CEP
+document.getElementById('cep').addEventListener('input', function(){
+  var v = this.value.replace(/\D/g,'');
+  if(v.length>8) v=v.slice(0,8);
+  v = v.replace(/(\d{5})(\d)/,'$1-$2');
+  this.value = v;
+});
+
+atualizar();
+</script>
+</body>
+</html>
